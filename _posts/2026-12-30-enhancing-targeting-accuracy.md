@@ -174,7 +174,7 @@ from sklearn.preprocessing import OneHotEncoder
 from sklearn.feature_selection import RFECV
 
 # import modelling data
-data_for_model = pickle.load(open("data/delivery_club_modelling.p", "rb"))
+data_for_model = pd.read_pickle("data/abc_classification_modelling.p")
 
 # drop unnecessary columns
 data_for_model.drop("customer_id", axis = 1, inplace = True)
@@ -557,7 +557,7 @@ Now we have run this, we can use the below code to plot the results!
 ```python
 
 # plot the results
-plt.style.use("seaborn-poster")
+plt.style.use("seaborn-v0_8-poster")
 plt.plot(thresholds, precision_scores, label = "Precision", linestyle = "--")
 plt.plot(thresholds, recall_scores, label = "Recall", linestyle = "--")
 plt.plot(thresholds, f1_scores, label = "F1", linewidth = 5)
@@ -745,7 +745,7 @@ The below code creates the Confusion Matrix using the *confusion_matrix* functio
 conf_matrix = confusion_matrix(y_test, y_pred_class)
 
 # plot the confusion matrix
-plt.style.use("seaborn-poster")
+plt.style.use("seaborn-v0_8-poster")
 plt.matshow(conf_matrix, cmap = "coolwarm")
 plt.gca().xaxis.tick_bottom()
 plt.title("Confusion Matrix")
@@ -1046,7 +1046,7 @@ The below code creates the Confusion Matrix using the *confusion_matrix* functio
 conf_matrix = confusion_matrix(y_test, y_pred_class)
 
 # plot the confusion matrix
-plt.style.use("seaborn-poster")
+plt.style.use("seaborn-v0_8-poster")
 plt.matshow(conf_matrix, cmap = "coolwarm")
 plt.gca().xaxis.tick_bottom()
 plt.title("Confusion Matrix")
@@ -1435,7 +1435,7 @@ The below code then produces a plot that visualises the cross-validated classifi
 
 ```python
 
-plt.style.use('seaborn-poster')
+plt.style.use('seaborn-v0_8-poster')
 plt.plot(range(1, len(fit.cv_results_['mean_test_score']) + 1), fit.cv_results_['mean_test_score'], marker = "o")
 plt.ylabel("Classification Accuracy")
 plt.xlabel("Number of Features")
